@@ -1,0 +1,32 @@
+# Node
+node_modules/
+npm-debug.log
+dist/
+.angular/
+
+# .NET
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.nupkg
+packages/
+
+# Visual Studio
+.vs/
+*.vsidx
+*.cache
+
+# VS Code
+.vscode/
+
+# Rider / JetBrains (لو بتستخدمه)
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

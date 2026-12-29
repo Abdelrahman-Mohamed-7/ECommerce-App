@@ -1,0 +1,41 @@
+<div class="container my-5">
+  @if (loading()) {
+    <div class="text-center py-5"><div class="spinner-border text-primary"></div></div>
+  } @else if (product()) {
+    <nav aria-label="breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a routerLink="/products">Products</a></li>
+        <li class="breadcrumb-item active">{{ product()?.name }}</li>
+      </ol>
+    </nav>
+
+    <div class="row mt-4">
+      <div class="col-md-5">
+        <img [src]="imageService.getFullImageUrl(product()?.imageUrl)" class="img-fluid rounded shadow-sm" style="width: 100%; max-height: 400px; object-fit: contain;">
+      </div>
+      <div class="col-md-7">
+        <h2 class="mb-3">{{ product()?.name }}</h2>
+        <h4 class="text-primary mb-4">{{ product()?.price | number:'1.0-2' }} EGP</h4>
+        <p class="text-muted">{{ product()?.description }}</p>
+        
+        <div class="mt-4 p-3 bg-light rounded border">
+          <p class="mb-2"><strong>Category:</strong> {{ product()?.categoryName }}</p>
+          <p class="mb-0">
+            <strong>Stock:</strong> 
+            @if (product()!.stockQuantity > 0) {
+              <span class="text-success">In Stock ({{ product()?.stockQuantity }} available)</span>
+            } @else {
+              <span class="text-danger">Out of Stock</span>
+            }
+          </p>
+        </div>
+
+        <button class="btn btn-primary btn-lg w-100 mt-4" (click)="addToCart()" [disabled]="product()!.stockQuantity === 0">
+          🛒 Add to Cart
+        </button>
+      </div>
+    </div>
+  } @else {
+    <div class="alert alert-danger text-center">Product not found!</div>
+  }
+</div>

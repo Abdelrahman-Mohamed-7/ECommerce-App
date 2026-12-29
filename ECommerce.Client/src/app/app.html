@@ -1,0 +1,17 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">🛒 MyShop</a>
+    <div class="navbar-nav ms-auto">
+      <a class="nav-link" routerLink="/products" routerLinkActive="active">Products</a>
+      <a class="nav-link" routerLink="/products/new" routerLinkActive="active">➕ Add Product</a>
+      <a class="nav-link" routerLink="/cart" routerLinkActive="active">
+        🛍️ Cart
+        @if (cartService.totalItems() > 0) {
+          <span class="badge bg-warning text-dark ms-1">{{ cartService.totalItems() }}</span>
+        }
+      </a>
+    </div>
+  </div>
+</nav>
+
+<router-outlet />

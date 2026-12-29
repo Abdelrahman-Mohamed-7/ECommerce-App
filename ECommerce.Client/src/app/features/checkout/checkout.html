@@ -1,0 +1,42 @@
+<div class="container my-4">
+  <h2 class="mb-4">💳 Checkout</h2>
+  @if (error()) { <div class="alert alert-danger">{{ error() }}</div> }
+
+  <div class="row">
+    <div class="col-md-7 mb-4">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Shipping Details</h5>
+          <textarea class="form-control mb-3" rows="3" [(ngModel)]="orderForm.shippingAddress" placeholder="Full Address..."></textarea>
+          
+          <h5 class="card-title mt-4 mb-3">Payment Method</h5>
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="payment" id="cod" value="COD" [(ngModel)]="orderForm.paymentMethod">
+            <label class="form-check-label" for="cod">Cash on Delivery (COD) 💵</label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-5">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Order Summary</h5>
+          <ul class="list-group list-group-flush mb-3">
+            @for (item of cartService.cart()?.items; track item.id) {
+              <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                <div><h6 class="my-0">{{ item.productName }}</h6><small class="text-muted">Qty: {{ item.quantity }}</small></div>
+                <span class="text-muted">{{ item.subTotal | number:'1.0-2' }} EGP</span>
+              </li>
+            }
+          </ul>
+          <div class="d-flex justify-content-between mb-3">
+            <span class="fw-bold">Total:</span><span class="fw-bold text-primary fs-5">{{ cartService.total() | number:'1.0-2' }} EGP</span>
+          </div>
+          <button class="btn btn-success w-100 py-2" (click)="placeOrder()" [disabled]="placingOrder()">
+            @if (placingOrder()) { Processing... } @else { Place Order ✅ }
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+.table {
+  background-color: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.table thead {
+  background-color: var(--secondary-color);
+  color: white;
+}
+
+.table th {
+  font-weight: 600;
+  border: none;
+  padding: 15px;
+}
+
+.table td {
+  vertical-align: middle;
+  padding: 15px;
+}
+
+/* شكل صورة المنتج في السلة */
+.table img {
+  border-radius: 8px;
+  border: 1px solid #eee;
+}
+
+/* تصميم ملخص الطلب */
+.card.shadow-sm {
+  border-radius: 12px;
+  border: none;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.card-body h5 {
+  font-weight: 700;
+  color: var(--text-dark);
+  border-bottom: 2px solid var(--accent-color);
+  padding-bottom: 10px;
+  margin-bottom: 20px;
+}

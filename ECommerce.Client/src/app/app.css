@@ -1,0 +1,57 @@
+.navbar {
+  background-color: var(--navbar-bg) !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  padding: 15px 0;
+  animation: slideDown 0.6s ease-out; /* أنيميشن نزول الناف بار */
+}
+
+/* أنيميشن نزول الناف بار */
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+.navbar-brand {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #F5DEB3 !important; /* لون قمحي فاتح للشعار */
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-left: 15px;
+  color: #E0E0E0 !important;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.nav-link:hover, .nav-link.active {
+  color: #F5DEB3 !important;
+}
+
+/* الخط اللي بيظهر تحت اللينك */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  right: 0; /* من اليمين لليسار */
+  background-color: #F5DEB3;
+  transition: width 0.3s;
+}
+
+.nav-link:hover::after, .nav-link.active::after {
+  width: 100%;
+}
+
+/* شكل عداد السلة */
+.badge.bg-warning {
+  background-color: #D2B48C !important; /* لون رملي */
+  color: #3E2723 !important;
+  font-size: 0.9rem;
+  border-radius: 50%;
+  padding: 4px 8px;
+}
